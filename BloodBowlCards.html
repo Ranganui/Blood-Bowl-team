@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Bowl Stat Cards — Tomb Kings & Bretonnians</title>
+  <style>
+    :root {
+      --tk-sand: #e4c99a;
+      --tk-sand-dark: #c9a865;
+      --tk-ink: #2b1a10;
+      --tk-gold: #c9972b;
+      --tk-teal: #2f8577;
+      --tk-paper: #f4e6c4;
+
+      --br-blue: #1b3a6b;
+      --br-blue-deep: #122748;
+      --br-gold: #b08d3e;
+      --br-crimson: #7a1f2b;
+      --br-paper: #f1e7c8;
+      --br-ink: #20160a;
+
+      --vp-purple: #3b1440;
+      --vp-purple-deep: #1c0620;
+      --vp-crimson: #8c1c2b;
+      --vp-gold: #c9a13b;
+      --vp-paper: #e6d9e3;
+      --vp-ink: #1c0620;
+
+      --lz-green: #1f5c3f;
+      --lz-green-deep: #0f3324;
+      --lz-gold: #c9a13b;
+      --lz-teal: #3f9e6c;
+      --lz-paper: #e6e6c4;
+      --lz-ink: #16241a;
+
+      --page-bg: #e8e2d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #2a2a2a;
+      padding: 32px 16px 80px;
+    }
+
+    .intro {
+      max-width: 880px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .intro h1 {
+      font-size: 2.1rem;
+      letter-spacing: 0.04em;
+      margin: 0 0 6px;
+      color: #26201a;
+    }
+
+    .intro p {
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 0.85rem;
+      color: #5c5548;
+      margin: 4px 0;
+    }
+
+    .print-btn {
+      margin-top: 14px;
+      font-family: Verdana, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #26201a;
+      color: #f4e6c4;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: #3a2f22;
+    }
+
+    .team-section {
+      max-width: 1000px;
+      margin: 0 auto 56px;
+    }
+
+    .team-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 22px;
+      border-radius: 4px;
+      margin-bottom: 22px;
+    }
+
+    .team-banner.tk {
+      background: linear-gradient(90deg, var(--tk-ink), #4a3016);
+    }
+
+    .team-banner.br {
+      background: linear-gradient(90deg, var(--br-blue-deep), var(--br-blue));
+    }
+
+    .team-banner.vp {
+      background: linear-gradient(90deg, var(--vp-purple-deep), var(--vp-purple));
+    }
+
+    .team-banner.lz {
+      background: linear-gradient(90deg, var(--lz-green-deep), var(--lz-green));
+    }
+
+    .team-banner .crest {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .team-banner h2 {
+      font-family: Georgia, serif;
+      letter-spacing: 0.06em;
+      color: #f4e6c4;
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .team-banner span {
+      display: block;
+      font-family: Verdana, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c9b98a;
+      margin-top: 2px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      width: 100%;
+      aspect-ratio: 63/88;
+      max-width: 260px;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      border: 3px solid #000;
+    }
+
+    /* Tomb Kings card theme */
+    .card.tk {
+      background: linear-gradient(160deg, var(--tk-paper), var(--tk-sand-dark) 85%);
+      border-color: var(--tk-ink);
+    }
+
+    .card.tk .head {
+      background: var(--tk-ink);
+      color: var(--tk-paper);
+    }
+
+    .card.tk .cost {
+      background: var(--tk-gold);
+      color: var(--tk-ink);
+    }
+
+    .card.tk .statband {
+      background: var(--tk-ink);
+    }
+
+    .card.tk .stat .val {
+      color: var(--tk-gold);
+    }
+
+    .card.tk .skills {
+      border-color: var(--tk-gold);
+    }
+
+    .card.tk .skills li::before {
+      color: var(--tk-teal);
+    }
+
+    .card.tk .qty {
+      color: var(--tk-teal);
+    }
+
+    .card.tk .art-frame {
+      border-color: var(--tk-gold);
+      background: var(--tk-ink);
+    }
+
+    /* Bretonnian card theme */
+    .card.br {
+      background: linear-gradient(160deg, var(--br-paper), #d8c891 85%);
+      border-color: var(--br-blue-deep);
+    }
+
+    .card.br .head {
+      background: var(--br-blue-deep);
+      color: var(--br-paper);
+    }
+
+    .card.br .cost {
+      background: var(--br-gold);
+      color: var(--br-ink);
+    }
+
+    .card.br .statband {
+      background: var(--br-blue-deep);
+    }
+
+    .card.br .stat .val {
+      color: var(--br-gold);
+    }
+
+    .card.br .skills {
+      border-color: var(--br-gold);
+    }
+
+    .card.br .skills li::before {
+      color: var(--br-crimson);
+    }
+
+    .card.br .qty {
+      color: var(--br-crimson);
+    }
+
+    .card.br .art-frame {
+      border-color: var(--br-gold);
+      background: var(--br-blue-deep);
+    }
+
+    /* Vampire card theme */
+    .card.vp {
+      background: linear-gradient(160deg, var(--vp-paper), #c9b0c2 85%);
+      border-color: var(--vp-purple-deep);
+    }
+
+    .card.vp .head {
+      background: var(--vp-purple-deep);
+      color: var(--vp-paper);
+    }
+
+    .card.vp .cost {
+      background: var(--vp-gold);
+      color: var(--vp-ink);
+    }
+
+    .card.vp .statband {
+      background: var(--vp-purple-deep);
+    }
+
+    .card.vp .stat .val {
+      color: var(--vp-gold);
+    }
+
+    .card.vp .skills {
+      border-color: var(--vp-gold);
+    }
+
+    .card.vp .skills li::before {
+      color: var(--vp-crimson);
+    }
+
+    .card.vp .qty {
+      color: var(--vp-crimson);
+    }
+
+    .card.vp .art-frame {
+      border-color: var(--vp-gold);
+      background: var(--vp-purple-deep);
+    }
+
+    /* Lizardmen card theme */
+    .card.lz {
+      background: linear-gradient(160deg, var(--lz-paper), #b9c78e 85%);
+      border-color: var(--lz-green-deep);
+    }
+
+    .card.lz .head {
+      background: var(--lz-green-deep);
+      color: var(--lz-paper);
+    }
+
+    .card.lz .cost {
+      background: var(--lz-gold);
+      color: var(--lz-ink);
+    }
+
+    .card.lz .statband {
+      background: var(--lz-green-deep);
+    }
+
+    .card.lz .stat .val {
+      color: var(--lz-gold);
+    }
+
+    .card.lz .skills {
+      border-color: var(--lz-gold);
+    }
+
+    .card.lz .skills li::before {
+      color: var(--lz-teal);
+    }
+
+    .card.lz .qty {
+      color: var(--lz-teal);
+    }
+
+    .card.lz .art-frame {
+      border-color: var(--lz-gold);
+      background: var(--lz-green-deep);
+    }
+
+    .head {
+      padding: 8px 10px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .head .titles {
+      flex: 1;
+    }
+
+    .head h3 {
+      margin: 0;
+      font-size: 1.0rem;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+
+    .head .subtitle {
+      font-family: Verdana, sans-serif;
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-top: 2px;
+    }
+
+    .cost {
+      font-family: Verdana, sans-serif;
+      font-weight: bold;
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .art-frame {
+      margin: 2px 10px 0;
+      border: 2px solid;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 3/2;
+    }
+
+    .art-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .statband {
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 4px;
+      margin: 8px 10px 0;
+      border-radius: 6px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat .val {
+      font-family: Verdana, sans-serif;
+      font-weight: bold;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .stat .lbl {
+      font-family: Verdana, sans-serif;
+      font-size: 0.48rem;
+      letter-spacing: 0.08em;
+      color: #ddd0aa;
+      margin-top: 2px;
+    }
+
+    .skills {
+      margin: 8px 10px 0;
+      padding-top: 6px;
+      border-top: 1.5px solid;
+      flex: 1;
+    }
+
+    .skills ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: Verdana, sans-serif;
+      font-size: 0.58rem;
+      line-height: 1.5;
+    }
+
+    .skills li {
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .skills li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      font-size: 0.52rem;
+      top: 2px;
+    }
+
+    .footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px 8px;
+      font-family: Verdana, sans-serif;
+    }
+
+    .qty {
+      font-size: 0.58rem;
+      font-weight: bold;
+      letter-spacing: 0.03em;
+    }
+
+    .faction-tag {
+      font-size: 0.5rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6b5f45;
+    }
+
+    /* ---------- Ability cards ---------- */
+    :root {
+      --ab-general: #4a6741;
+      --ab-agility: #2a7a9e;
+      --ab-passing: #8a6b2e;
+      --ab-strength: #8c2e2e;
+      --ab-mutation: #6b3a8a;
+      --ab-trait: #5a5a5a;
+      --ab-devious: #2e4a6b;
+    }
+
+    .ability-section {
+      max-width: 1000px;
+      margin: 0 auto 56px;
+    }
+
+    .ability-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 22px;
+      border-radius: 4px;
+      margin-bottom: 22px;
+      background: linear-gradient(90deg, #1a1a1a, #3a3a3a);
+    }
+
+    .ability-banner h2 {
+      font-family: Georgia, serif;
+      letter-spacing: 0.06em;
+      color: #f4e6c4;
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .ability-banner span {
+      display: block;
+      font-family: Verdana, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c9b98a;
+      margin-top: 2px;
+    }
+
+    .ability-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+      gap: 22px;
+    }
+
+    .ability-card {
+      width: 100%;
+      aspect-ratio: 63/88;
+      max-width: 260px;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      border: 3px solid #222;
+      background: linear-gradient(160deg, #f5f0e4, #ddd4be 85%);
+      padding: 12px 14px;
+    }
+
+    .ability-card .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ability-card h4 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: #1a1a1a;
+      border-bottom: 2.5px solid var(--cat-color);
+      padding-bottom: 4px;
+    }
+
+    .ability-card .tag {
+      font-family: Verdana, sans-serif;
+      font-size: 0.52rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--cat-color);
+      color: #fff;
+      padding: 3px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ability-card p {
+      font-family: Verdana, sans-serif;
+      font-size: 0.68rem;
+      line-height: 1.55;
+      color: #2a2218;
+      margin: 0;
+      flex: 1;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .intro {
+        margin-bottom: 10px;
+      }
+
+      .print-btn {
+        display: none;
+      }
+
+      .team-section {
+        margin-bottom: 10px;
+        page-break-after: always;
+      }
+
+      .team-section:last-child {
+        page-break-after: auto;
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(3, 63mm);
+        justify-content: center;
+        gap: 1mm;
+      }
+
+      .card {
+        width: 63mm;
+        height: 88mm;
+        aspect-ratio: auto;
+        max-width: none;
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .ability-section {
+        margin-bottom: 10px;
+        page-break-after: always;
+      }
+
+      .ability-section:last-child {
+        page-break-after: auto;
+      }
+
+      .ability-grid {
+        grid-template-columns: repeat(3, 63mm);
+        justify-content: center;
+        gap: 1mm;
+      }
+
+      .ability-card {
+        width: 63mm;
+        height: 88mm;
+        aspect-ratio: auto;
+        max-width: none;
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="intro">
+    <h1>Blood Bowl Quick-Reference Cards</h1>
+    <p>Tomb Kings, Bretonnians, Vampires &amp; Lizardmen — current Third Season (BB2025) rosters, one card per position
+    </p>
+    <p>MA = Move · ST = Strength · AG = Agility (roll needed) · PA = Passing (roll needed) · AV = Armour (roll needed to
+      break)</p>
+    <button class="print-btn" onclick="window.print()">Print Cards</button>
+  </div>
+
+  <!-- TOMB KINGS -->
+  <div class="team-section">
+    <div class="team-banner tk">
+      <svg class="crest" viewBox="0 0 44 44">
+        <circle cx="22" cy="12" r="7" fill="none" stroke="#e4c99a" stroke-width="2" />
+        <line x1="22" y1="19" x2="22" y2="38" stroke="#e4c99a" stroke-width="2" />
+        <line x1="10" y1="26" x2="34" y2="26" stroke="#e4c99a" stroke-width="2" />
+        <path d="M22 26 L14 38 M22 26 L30 38" fill="none" stroke="#e4c99a" stroke-width="2" />
+      </svg>
+      <div>
+        <h2>Tomb Kings</h2>
+        <span>Nehekharan Undead · Tier 2 · Bash &amp; Grind</span>
+      </div>
+    </div>
+
+    <div class="card-grid" id="tk-grid"></div>
+  </div>
+
+  <!-- BRETONNIANS -->
+  <div class="team-section">
+    <div class="team-banner br">
+      <svg class="crest" viewBox="0 0 44 44">
+        <path d="M22 4 C30 8 34 8 34 8 C34 22 30 34 22 40 C14 34 10 22 10 8 C10 8 14 8 22 4 Z" fill="none"
+          stroke="#f1e7c8" stroke-width="2" />
+        <path d="M22 12 L24 18 L30 18 L25 21 L27 27 L22 23 L17 27 L19 21 L14 18 L20 18 Z" fill="#f1e7c8" />
+      </svg>
+      <div>
+        <h2>Bretonnians</h2>
+        <span>Knights &amp; Squires · Tier 2 · Balanced Bash</span>
+      </div>
+    </div>
+
+    <div class="card-grid" id="br-grid"></div>
+  </div>
+
+  <!-- VAMPIRE -->
+  <div class="team-section">
+    <div class="team-banner vp">
+      <svg class="crest" viewBox="0 0 44 44">
+        <path d="M22 10 C22 10 14 16 14 24 C14 30 18 34 22 34 C26 34 30 30 30 24 C30 16 22 10 22 10 Z" fill="none"
+          stroke="#e6d9e3" stroke-width="2" />
+        <path d="M17 20 L11 14 M27 20 L33 14" stroke="#e6d9e3" stroke-width="2" fill="none" />
+        <polygon points="19,27 22,33 25,27" fill="#e6d9e3" />
+      </svg>
+      <div>
+        <h2>Vampires</h2>
+        <span>Sylvanian Nobility · Tier 2 · Bloodlust Speed</span>
+      </div>
+    </div>
+
+    <div class="card-grid" id="vp-grid"></div>
+  </div>
+
+  <!-- LIZARDMEN -->
+  <div class="team-section">
+    <div class="team-banner lz">
+      <svg class="crest" viewBox="0 0 44 44">
+        <path d="M10 30 Q14 14 22 12 Q30 14 34 30 Q28 26 22 26 Q16 26 10 30 Z" fill="none" stroke="#e6e6c4"
+          stroke-width="2" />
+        <circle cx="18" cy="19" r="1.6" fill="#e6e6c4" />
+        <circle cx="26" cy="19" r="1.6" fill="#e6e6c4" />
+      </svg>
+      <div>
+        <h2>Lizardmen</h2>
+        <span>Lustrian Superleague · Tier 1 · Speed &amp; Muscle</span>
+      </div>
+    </div>
+
+    <div class="card-grid" id="lz-grid"></div>
+  </div>
+
+  <!-- ABILITY GLOSSARY -->
+  <div class="ability-section">
+    <div class="ability-grid" id="ab-grid"></div>
+  </div>
+
+  <script>
+    /* ---------- Scene backgrounds (shared per team) ---------- */
+    function tkScene(fg) {
+      return `
+  <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="tkSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f0c26a"/>
+        <stop offset="50%" stop-color="#cf7433"/>
+        <stop offset="100%" stop-color="#54200f"/>
+      </linearGradient>
+      <radialGradient id="tkSun" cx="50%" cy="34%" r="45%">
+        <stop offset="0%" stop-color="#fff2c4" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#f4c542" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="300" height="200" fill="url(#tkSky)"/>
+    <circle cx="150" cy="70" r="95" fill="url(#tkSun)"/>
+    <circle cx="150" cy="70" r="26" fill="#fff0c0"/>
+    <polygon points="30,150 85,86 140,150" fill="#3a1c10" opacity="0.88"/>
+    <polygon points="150,150 205,72 260,150" fill="#2a130a" opacity="0.92"/>
+    <polygon points="205,150 240,102 275,150" fill="#3a1c10" opacity="0.75"/>
+    <path d="M0,200 L0,168 Q75,140 150,164 T300,158 L300,200 Z" fill="#7a3a1c"/>
+    <path d="M0,200 L0,182 Q90,168 180,184 T300,178 L300,200 Z" fill="#5c2a12"/>
+    ${fg}
+  </svg>`;
+    }
+
+    function brScene(fg) {
+      return `
+  <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="brSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3c5f92"/>
+        <stop offset="55%" stop-color="#1b3a6b"/>
+        <stop offset="100%" stop-color="#0a1728"/>
+      </linearGradient>
+      <radialGradient id="brMoon" cx="76%" cy="24%" r="30%">
+        <stop offset="0%" stop-color="#fdf6e0" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#fdf6e0" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="300" height="200" fill="url(#brSky)"/>
+    <circle cx="228" cy="48" r="60" fill="url(#brMoon)"/>
+    <circle cx="228" cy="48" r="20" fill="#efe2b8"/>
+    <g fill="#0d1a30" opacity="0.92">
+      <rect x="55" y="112" width="150" height="58"/>
+      <rect x="48" y="95" width="22" height="26"/>
+      <rect x="190" y="95" width="22" height="26"/>
+      <rect x="118" y="78" width="24" height="42"/>
+      <polygon points="48,95 59,78 70,95"/>
+      <polygon points="190,95 201,78 212,95"/>
+      <polygon points="118,78 130,60 142,78"/>
+    </g>
+    <path d="M0,200 L0,176 Q80,158 160,174 T300,170 L300,200 Z" fill="#122542"/>
+    <path d="M0,200 L0,188 Q90,178 180,190 T300,186 L300,200 Z" fill="#0a1728"/>
+    ${fg}
+  </svg>`;
+    }
+
+    function vpScene(fg) {
+      return `
+  <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="vpSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4a1c52"/>
+        <stop offset="55%" stop-color="#26102e"/>
+        <stop offset="100%" stop-color="#0d0410"/>
+      </linearGradient>
+      <radialGradient id="vpMoon" cx="72%" cy="22%" r="26%">
+        <stop offset="0%" stop-color="#c9384a" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#c9384a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="300" height="200" fill="url(#vpSky)"/>
+    <circle cx="226" cy="46" r="55" fill="url(#vpMoon)"/>
+    <circle cx="226" cy="46" r="19" fill="#d9505f"/>
+    <g fill="#0d0410" opacity="0.92">
+      <rect x="70" y="118" width="130" height="52"/>
+      <polygon points="70,118 82,80 94,118"/>
+      <polygon points="176,118 188,80 200,118"/>
+      <rect x="126" y="90" width="18" height="28"/>
+      <polygon points="126,90 135,68 144,90"/>
+    </g>
+    <g fill="#0d0410" opacity="0.85">
+      <path d="M40 70 q6 -8 12 0 q-6 4 -12 0Z"/>
+      <path d="M250 90 q6 -8 12 0 q-6 4 -12 0Z"/>
+      <path d="M100 55 q5 -7 10 0 q-5 3 -10 0Z"/>
+    </g>
+    <path d="M0,200 L0,176 Q75,158 150,174 T300,168 L300,200 Z" fill="#1c0a20"/>
+    ${fg}
+  </svg>`;
+    }
+
+    function lzScene(fg) {
+      return `
+  <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="lzSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e8d97a"/>
+        <stop offset="45%" stop-color="#6fa15a"/>
+        <stop offset="100%" stop-color="#123322"/>
+      </linearGradient>
+      <radialGradient id="lzSun" cx="50%" cy="26%" r="40%">
+        <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#fff3b0" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="300" height="200" fill="url(#lzSky)"/>
+    <circle cx="150" cy="58" r="80" fill="url(#lzSun)"/>
+    <polygon points="60,150 100,96 140,150" fill="#163a26" opacity="0.85"/>
+    <polygon points="140,150 180,84 220,150" fill="#0f2c1c" opacity="0.9"/>
+    <g stroke="#0f2c1c" stroke-width="6" opacity="0.8" fill="none">
+      <path d="M20 130 Q40 90 20 60"/>
+      <path d="M280 140 Q260 100 280 70"/>
+    </g>
+    <path d="M0,200 L0,168 Q75,146 150,166 T300,158 L300,200 Z" fill="#0f2c1c"/>
+    <path d="M0,200 L0,184 Q90,172 180,186 T300,180 L300,200 Z" fill="#0a1f14"/>
+    ${fg}
+  </svg>`;
+    }
+
+    /* ---------- Foreground emblems (per role) ---------- */
+    const tkFg = {
+      spear: `<g stroke="#1c0d05" stroke-width="5" fill="#1c0d05">
+      <line x1="150" y1="58" x2="150" y2="188"/>
+      <polygon points="150,36 167,70 133,70"/>
+      <line x1="135" y1="82" x2="165" y2="82" stroke-width="5"/>
+    </g>`,
+      ankh: `<g stroke="#1c0d05" stroke-width="6" fill="none">
+      <circle cx="150" cy="118" r="18"/>
+      <line x1="150" y1="136" x2="150" y2="182"/>
+      <line x1="126" y1="155" x2="174" y2="155"/>
+    </g>
+    <circle cx="150" cy="118" r="7" fill="#1c0d05" stroke="none"/>`,
+      khopesh: `<g fill="#1c0d05">
+      <path d="M118 188 Q96 138 128 96 Q140 84 152 96 Q133 130 140 176 Z"/>
+      <path d="M182 188 Q204 138 172 96 Q160 84 148 96 Q167 130 160 176 Z"/>
+    </g>`,
+      colossus: `<g fill="#1c0d05">
+      <rect x="120" y="62" width="60" height="28" rx="6"/>
+      <rect x="106" y="90" width="88" height="96" rx="8"/>
+      <rect x="86" y="100" width="22" height="66" rx="6"/>
+      <rect x="192" y="100" width="22" height="66" rx="6"/>
+      <circle cx="135" cy="76" r="4" fill="#f4c542"/>
+      <circle cx="165" cy="76" r="4" fill="#f4c542"/>
+    </g>`
+    };
+
+    const brFg = {
+      sword: `<g fill="#f1e7c8">
+      <polygon points="150,64 157,150 143,150"/>
+      <rect x="134" y="150" width="32" height="9"/>
+      <rect x="145" y="159" width="10" height="28"/>
+    </g>`,
+      banner: `<g>
+      <rect x="146" y="56" width="7" height="128" fill="#f1e7c8"/>
+      <path d="M153 62 L196 78 L153 96 Z" fill="#7a1f2b"/>
+    </g>`,
+      horn: `<g fill="none" stroke="#f1e7c8" stroke-width="7" stroke-linecap="round">
+      <path d="M112 178 Q132 108 188 96 Q176 118 194 130"/>
+    </g>
+    <circle cx="194" cy="130" r="5" fill="#f1e7c8"/>`,
+      grail: `<g fill="#e9c14a">
+      <path d="M126 84 Q126 132 150 144 Q174 132 174 84 Z"/>
+      <rect x="144" y="144" width="12" height="32"/>
+      <rect x="128" y="176" width="44" height="9"/>
+    </g>
+    <g stroke="#fff3c8" stroke-width="2.5" opacity="0.85">
+      <line x1="150" y1="62" x2="150" y2="78"/>
+      <line x1="114" y1="86" x2="128" y2="92"/>
+      <line x1="186" y1="86" x2="172" y2="92"/>
+    </g>`
+    };
+
+    const vpFg = {
+      shackle: `<g fill="none" stroke="#e6d9e3" stroke-width="6">
+      <circle cx="132" cy="140" r="18"/>
+      <circle cx="168" cy="140" r="18"/>
+      <line x1="148" y1="140" x2="152" y2="140" stroke-width="8"/>
+    </g>`,
+      wing: `<g fill="#e6d9e3">
+      <path d="M150 96 Q110 108 96 148 Q124 138 150 150 Q176 138 204 148 Q190 108 150 96 Z"/>
+    </g>`,
+      goblet: `<g fill="#8c1c2b">
+      <path d="M132 92 Q132 128 150 138 Q168 128 168 92 Z"/>
+    </g>
+    <g fill="#e6d9e3">
+      <rect x="146" y="138" width="8" height="30"/>
+      <rect x="130" y="168" width="40" height="8"/>
+    </g>`,
+      claws: `<g stroke="#e6d9e3" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M118 96 L142 176"/>
+      <path d="M138 90 L158 178"/>
+      <path d="M160 92 L176 172"/>
+    </g>`,
+      vargheist: `<g fill="#e6d9e3">
+      <path d="M150 70 Q92 88 78 150 Q118 132 150 150 Q182 132 222 150 Q208 88 150 70 Z"/>
+      <rect x="138" y="140" width="24" height="44" rx="6"/>
+    </g>`
+    };
+
+    const lzFg = {
+      print: `<g fill="#0f2c1c">
+      <ellipse cx="150" cy="150" rx="9" ry="20"/>
+      <ellipse cx="128" cy="130" rx="6" ry="13"/>
+      <ellipse cx="172" cy="130" rx="6" ry="13"/>
+    </g>`,
+      eye: `<g>
+      <ellipse cx="150" cy="130" rx="34" ry="18" fill="#0f2c1c"/>
+      <circle cx="150" cy="130" r="10" fill="#e6e6c4"/>
+      <circle cx="150" cy="130" r="4" fill="#0f2c1c"/>
+    </g>`,
+      saurus: `<g fill="#0f2c1c">
+      <path d="M112 168 Q108 118 150 100 Q192 118 188 168 Q168 150 150 156 Q132 150 112 168 Z"/>
+      <polygon points="118,150 96,158 118,168"/>
+      <polygon points="182,150 204,158 182,168"/>
+    </g>`,
+      kroxigor: `<g fill="#0f2c1c">
+      <path d="M96 176 Q96 118 150 108 Q204 118 204 176 Q178 158 150 164 Q122 158 96 176 Z"/>
+      <path d="M204 150 Q226 140 240 148 Q226 156 210 160 Z"/>
+      <polygon points="120,152 100,158 120,166"/>
+      <polygon points="180,152 200,158 180,166"/>
+    </g>`
+    };
+
+    /* ---------- Card data ---------- */
+    const tombKings = [
+      {
+        name: "Skeleton Lineman", sub: "Lineman · 0–16", cost: "40K",
+        ma: 5, st: 3, ag: "4+", pa: "6+", av: "8+",
+        skills: ["Regeneration", "Thick Skull"], qty: "Up to 16 on team", art: tkFg.spear,
+        imgSrc: "public/players/TK-lineman.png"
+      },
+      {
+        name: "Tomb Kings Thrower", sub: "Thrower · 0–2", cost: "65K",
+        ma: 6, st: 3, ag: "4+", pa: "3+", av: "9+",
+        skills: ["Pass", "Regeneration", "Sure Hands", "Thick Skull"], qty: "Max 2 on team", art: tkFg.ankh,
+        imgSrc: "public/players/TK-thrower.png"
+      },
+      {
+        name: "Tomb Kings Blitzer", sub: "Blitzer · 0–2", cost: "85K",
+        ma: 6, st: 3, ag: "4+", pa: "5+", av: "9+",
+        skills: ["Block", "Regeneration", "Thick Skull"], qty: "Max 2 on team", art: tkFg.khopesh,
+        imgSrc: "public/players/TK-Blitzer.png"
+      },
+      {
+        name: "Tomb Guardian", sub: "Big Guy / Blocker · 0–4", cost: "115K",
+        ma: 4, st: 5, ag: "5+", pa: "6+", av: "10+",
+        skills: ["Brawler", "Decay", "Regeneration"], qty: "Max 4 on team", art: tkFg.colossus,
+        imgSrc: "public/players/TK-Guardian.png"
+      }
+    ];
+
+    const bretonnians = [
+      {
+        name: "Bretonnian Squire", sub: "Lineman · 0–16", cost: "50K",
+        ma: 6, st: 3, ag: "3+", pa: "4+", av: "8+",
+        skills: ["Wrestle"], qty: "Up to 16 on team", art: brFg.sword,
+        imgSrc: "public/players/B-Lineman.png"
+      },
+      {
+        name: "Knight Catcher", sub: "Catcher · 0–2", cost: "85K",
+        ma: 7, st: 3, ag: "3+", pa: "4+", av: "9+",
+        skills: ["Catch", "Dauntless", "Nerves of Steel"], qty: "Max 2 on team", art: brFg.banner,
+        imgSrc: "public/players/B-Catcher.png"
+      },
+      {
+        name: "Knight Thrower", sub: "Thrower · 0–2", cost: "80K",
+        ma: 6, st: 3, ag: "3+", pa: "3+", av: "9+",
+        skills: ["Dauntless", "Nerves of Steel", "Pass"], qty: "Max 2 on team", art: brFg.horn,
+        imgSrc: "public/players/B-Thrower.png"
+      },
+      {
+        name: "Grail Knight", sub: "Blitzer · 0–2", cost: "95K",
+        ma: 7, st: 3, ag: "3+", pa: "4+", av: "10+",
+        skills: ["Block", "Dauntless", "Steady Footing"], qty: "Max 2 on team", art: brFg.grail,
+        imgSrc: "public/players/B-GrailKnight.png"
+      }
+    ];
+
+    const vampires = [
+      {
+        name: "Thrall Lineman", sub: "Lineman · 0–16", cost: "40K",
+        ma: 6, st: 3, ag: "3+", pa: "4+", av: "8+",
+        skills: ["No starting skills — the vampires' \"pantry\""], qty: "Up to 16 on team", art: vpFg.shackle,
+        imgSrc: "public/players/TC-Thrall.png"
+      },
+      {
+        name: "Vampire Runner", sub: "Runner · 0–2", cost: "100K",
+        ma: 8, st: 3, ag: "2+", pa: "3+", av: "8+",
+        skills: ["Bloodlust (2+)", "Hypnotic Gaze", "Regeneration"], qty: "Max 2 on team", art: vpFg.wing,
+        imgSrc: "public/players/VC-Runner.jpg"
+      },
+      {
+        name: "Vampire Thrower", sub: "Thrower · 0–2", cost: "110K",
+        ma: 6, st: 4, ag: "2+", pa: "2+", av: "9+",
+        skills: ["Bloodlust (2+)", "Hypnotic Gaze", "Pass", "Regeneration"], qty: "Max 2 on team", art: vpFg.goblet,
+        imgSrc: "public/players/VC-Thrower.jpg"
+      },
+      {
+        name: "Vampire Blitzer", sub: "Blitzer · 0–2", cost: "110K",
+        ma: 6, st: 4, ag: "2+", pa: "4+", av: "9+",
+        skills: ["Bloodlust (3+)", "Hypnotic Gaze", "Juggernaut", "Regeneration"], qty: "Max 2 on team", art: vpFg.claws,
+        imgSrc: "public/players/VC-Blitzer.jpg"
+      },
+      {
+        name: "Vargheist", sub: "Big Guy · 0–1", cost: "150K",
+        ma: 5, st: 5, ag: "4+", pa: "6+", av: "10+",
+        skills: ["Bloodlust (3+)", "Claws", "Frenzy", "Loner (4+)", "Regeneration"], qty: "Max 1 on team", art: vpFg.vargheist,
+        imgSrc: "public/players/VC-Vargheist.jpg"
+      }
+    ];
+
+    const lizardmen = [
+      {
+        name: "Skink Lineman", sub: "Lineman · 0–16", cost: "60K",
+        ma: 8, st: 2, ag: "3+", pa: "4+", av: "8+",
+        skills: ["Dodge", "Stunty"], qty: "Up to 16 on team", art: lzFg.print,
+        imgSrc: "public/players/LM-SkinkLineman.jpg"
+      },
+      {
+        name: "Chameleon Skink", sub: "Thrower · 0–2", cost: "70K",
+        ma: 7, st: 2, ag: "3+", pa: "3+", av: "8+",
+        skills: ["Dodge", "On the Ball", "Shadowing", "Stunty"], qty: "Max 2 on team", art: lzFg.eye,
+        imgSrc: "public/players/LM-Chameleon.jpg"
+      },
+      {
+        name: "Saurus Blocker", sub: "Blocker · 0–6", cost: "90K",
+        ma: 6, st: 4, ag: "5+", pa: "6+", av: "10+",
+        skills: ["Juggernaut", "Unsteady"], qty: "Max 6 on team", art: lzFg.saurus,
+        imgSrc: "public/players/LM-Saurus.jpg"
+      },
+      {
+        name: "Kroxigor", sub: "Big Guy · 0–1", cost: "140K",
+        ma: 6, st: 5, ag: "5+", pa: "6+", av: "10+",
+        skills: ["Bone Head", "Loner (4+)", "Mighty Blow", "Prehensile Tail", "Thick Skull"], qty: "Max 1 on team", art: lzFg.kroxigor,
+        imgSrc: "public/players/LM-Kroxigor.jpg"
+      }
+    ];
+
+    function sceneFor(theme, art) {
+      if (theme === "tk") return tkScene(art);
+      if (theme === "br") return brScene(art);
+      if (theme === "vp") return vpScene(art);
+      return lzScene(art);
+    }
+
+    function factionLabel(theme) {
+      return { tk: "Tomb Kings", br: "Bretonnians", vp: "Vampires", lz: "Lizardmen" }[theme];
+    }
+
+    function buildCard(p, theme) {
+      const sceneSvg = sceneFor(theme, p.art);
+      const artContent = p.imgSrc
+        ? `<img src="${p.imgSrc}" alt="${p.name}">`
+        : sceneSvg;
+      return `
+  <div class="card ${theme}">
+    <div class="head">
+      <div class="titles">
+        <h3>${p.name}</h3>
+        <div class="subtitle">${p.sub}</div>
+      </div>
+      <div class="cost">${p.cost}</div>
+    </div>
+    <div class="art-frame">${artContent}</div>
+    <div class="statband">
+      <div class="stat"><div class="val">${p.ma}</div><div class="lbl">MA</div></div>
+      <div class="stat"><div class="val">${p.st}</div><div class="lbl">ST</div></div>
+      <div class="stat"><div class="val">${p.ag}</div><div class="lbl">AG</div></div>
+      <div class="stat"><div class="val">${p.pa}</div><div class="lbl">PA</div></div>
+      <div class="stat"><div class="val">${p.av}</div><div class="lbl">AV</div></div>
+    </div>
+    <div class="skills">
+      <ul>${p.skills.map(s => `<li>${s}</li>`).join("")}</ul>
+    </div>
+    <div class="footer">
+      <div class="qty">${p.qty}</div>
+      <div class="faction-tag">${factionLabel(theme)}</div>
+    </div>
+  </div>`;
+    }
+
+    document.getElementById("tk-grid").innerHTML = tombKings.map(p => buildCard(p, "tk")).join("");
+    document.getElementById("br-grid").innerHTML = bretonnians.map(p => buildCard(p, "br")).join("");
+    document.getElementById("vp-grid").innerHTML = vampires.map(p => buildCard(p, "vp")).join("");
+    document.getElementById("lz-grid").innerHTML = lizardmen.map(p => buildCard(p, "lz")).join("");
+
+    /* ---------- Ability glossary ---------- */
+    const abilities = [
+      {
+        name: "Block", cat: "general", type: "Passive",
+        text: "If a block would knock both players down, this player can choose to stay standing instead."
+      },
+      {
+        name: "Wrestle", cat: "general", type: "Active",
+        text: "Turns a \"both players knocked down\" block result into both players safely going prone, avoiding injury dice for either side."
+      },
+      {
+        name: "Catch", cat: "agility", type: "Active",
+        text: "Lets the player re-roll a failed roll when trying to catch the ball."
+      },
+      {
+        name: "Pass", cat: "passing", type: "Active",
+        text: "Lets the player re-roll a failed throw when passing the ball."
+      },
+      {
+        name: "Sure Hands", cat: "general", type: "Active",
+        text: "Lets the player re-roll a fumbled pickup, and stops opponents from knocking the ball loose with a strip-ball block."
+      },
+      {
+        name: "Dauntless", cat: "general", type: "Active",
+        text: "Before blocking a stronger opponent, this player rolls a die plus their own Strength — beat the target's Strength and they briefly fight as equals."
+      },
+      {
+        name: "Nerves of Steel", cat: "passing", type: "Active",
+        text: "Ignores the usual penalty for being closely guarded when passing or trying to catch."
+      },
+      {
+        name: "Steady Footing", cat: "general", type: "Active",
+        text: "Gives a small chance to shrug off being knocked down entirely and keep going."
+      },
+      {
+        name: "Brawler", cat: "strength", type: "Active",
+        text: "Lets the player re-roll one \"both players down\" result during a block."
+      },
+      {
+        name: "Decay", cat: "trait", type: "Passive",
+        text: "Makes this player's injuries worse than normal — opponents get a bonus when rolling how badly they're hurt."
+      },
+      {
+        name: "Thick Skull", cat: "strength", type: "Passive",
+        text: "Lowers the odds of this player being knocked out cold on a bad injury roll."
+      },
+      {
+        name: "Regeneration", cat: "trait", type: "Passive",
+        text: "Gives a chance to shake off a serious injury and simply go to the bench instead of being hurt for good."
+      },
+      {
+        name: "Bloodlust (X+)", cat: "trait", type: "Passive",
+        text: "Before acting, this vampire must roll to resist feeding — fail, and they must bite a Thrall teammate before they can do anything else that turn."
+      },
+      {
+        name: "Hypnotic Gaze", cat: "trait", type: "Active",
+        text: "Can attempt to mesmerize a standing opponent next to them, making that opponent unable to act until their next turn."
+      },
+      {
+        name: "Juggernaut", cat: "strength", type: "Active",
+        text: "While charging in, turns unlucky \"both down\" block results into a simple push, and shuts down a few of the defender's tricks."
+      },
+      {
+        name: "Claws", cat: "mutation", type: "Passive",
+        text: "Makes it much easier to seriously injure an opponent this player has just knocked down."
+      },
+      {
+        name: "Frenzy", cat: "general", type: "Active (must use)",
+        text: "If this player's block pushes the target back, they're forced to follow up and throw a second block at the same opponent."
+      },
+      {
+        name: "Loner (X+)", cat: "trait", type: "Passive",
+        text: "This player must roll well just to be allowed to use one of the team's re-rolls."
+      },
+      {
+        name: "Dodge", cat: "agility", type: "Active",
+        text: "Lets the player re-roll a failed dodge roll, and softens the penalty when an opponent's block result forces a stumble."
+      },
+      {
+        name: "Stunty", cat: "trait", type: "Passive",
+        text: "Ignores the usual penalty for dodging away while surrounded by opponents — but this player is easier to seriously hurt if knocked down."
+      },
+      {
+        name: "On the Ball", cat: "passing", type: "Active",
+        text: "Lets this player dash a few squares toward the target of an opponent's pass before it's even thrown."
+      },
+      {
+        name: "Shadowing", cat: "devious", type: "Active",
+        text: "Gives a chance to stick to an opponent trying to dodge away, following them into the square they leave."
+      },
+      {
+        name: "Unsteady", cat: "trait", type: "Passive",
+        text: "This player can never take the careful \"secure the ball\" action — picking up the ball is always a bit riskier for them."
+      },
+      {
+        name: "Bone Head", cat: "trait", type: "Passive",
+        text: "Before acting, this player rolls a die — on a bad roll, they get distracted and can't perform their intended action this turn."
+      },
+      {
+        name: "Mighty Blow", cat: "strength", type: "Active",
+        text: "Adds a bonus when trying to seriously injure an opponent this player has just knocked down."
+      },
+      {
+        name: "Prehensile Tail", cat: "mutation", type: "Active",
+        text: "Makes it noticeably harder for opponents to dodge away from squares next to this player."
+      }
+    ];
+
+    function buildAbilityCard(a) {
+      const catVar = `var(--ab-${a.cat})`;
+      return `
+  <div class="ability-card" style="--cat-color:${catVar}">
+    <div class="row">
+      <h4>${a.name}</h4>
+      <div class="tag">${a.type}</div>
+    </div>
+    <p>${a.text}</p>
+  </div>`;
+    }
+
+    document.getElementById("ab-grid").innerHTML = abilities.map(a => buildAbilityCard(a)).join("");
+  </script>
+
+</body>
+
+</html>
