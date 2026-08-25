@@ -559,6 +559,22 @@
       flex-shrink: 0;
     }
 
+    .ability-card .art-frame {
+      margin: 0 0 8px;
+      border: 2px solid var(--cat-color);
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 3/2;
+    }
+
+    .ability-card .art-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
     .ability-card p {
       font-family: Verdana, sans-serif;
       font-size: 0.68rem;
@@ -1115,19 +1131,23 @@
     const abilities = [
       {
         name: "Block", cat: "general", type: "Passive",
-        text: "If a block would knock both players down, this player can choose to stay standing instead."
+        text: "If a block would knock both players down, this player can choose to stay standing instead.",
+        imgSrc: "public/traits/T-Block.jpg"
       },
       {
         name: "Wrestle", cat: "general", type: "Active",
-        text: "Turns a \"both players knocked down\" block result into both players safely going prone, avoiding injury dice for either side."
+        text: "Turns a \"both players knocked down\" block result into both players safely going prone, avoiding injury dice for either side.",
+        imgSrc: "public/traits/T-Wrestle.jpg"
       },
       {
         name: "Catch", cat: "agility", type: "Active",
-        text: "Lets the player re-roll a failed roll when trying to catch the ball."
+        text: "Lets the player re-roll a failed roll when trying to catch the ball.",
+        imgSrc: "public/traits/T-Catch.jpg"
       },
       {
         name: "Pass", cat: "passing", type: "Active",
-        text: "Lets the player re-roll a failed throw when passing the ball."
+        text: "Lets the player re-roll a failed throw when passing the ball.",
+        imgSrc: "public/traits/T-Pass.jpg"
       },
       {
         name: "Sure Hands", cat: "general", type: "Active",
@@ -1135,7 +1155,8 @@
       },
       {
         name: "Dauntless", cat: "general", type: "Active",
-        text: "Before blocking a stronger opponent, this player rolls a die plus their own Strength — beat the target's Strength and they briefly fight as equals."
+        text: "Before blocking a stronger opponent, this player rolls a die plus their own Strength — beat the target's Strength and they briefly fight as equals.",
+        imgSrc: "public/traits/T-Dauntless.jpg"
       },
       {
         name: "Nerves of Steel", cat: "passing", type: "Active",
@@ -1143,11 +1164,13 @@
       },
       {
         name: "Steady Footing", cat: "general", type: "Active",
-        text: "Gives a small chance to shrug off being knocked down entirely and keep going."
+        text: "Gives a small chance to shrug off being knocked down entirely and keep going.",
+        imgSrc: "public/traits/T-SteadyFooting.jpg"
       },
       {
         name: "Brawler", cat: "strength", type: "Active",
-        text: "Lets the player re-roll one \"both players down\" result during a block."
+        text: "Lets the player re-roll one \"both players down\" result during a block.",
+        imgSrc: "public/traits/T-Brawler.jpg"
       },
       {
         name: "Decay", cat: "trait", type: "Passive",
@@ -1221,12 +1244,16 @@
 
     function buildAbilityCard(a) {
       const catVar = `var(--ab-${a.cat})`;
+      const imgHtml = a.imgSrc
+        ? `<div class="art-frame"><img src="${a.imgSrc}" alt="${a.name}"></div>`
+        : '';
       return `
   <div class="ability-card" style="--cat-color:${catVar}">
     <div class="row">
       <h4>${a.name}</h4>
       <div class="tag">${a.type}</div>
     </div>
+    ${imgHtml}
     <p>${a.text}</p>
   </div>`;
     }
