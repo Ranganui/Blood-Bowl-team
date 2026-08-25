@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -584,7 +584,16 @@
       flex: 1;
     }
 
+    .ability-card.small-text p {
+      font-size: 0.52rem;
+      line-height: 1.45;
+    }
+
     @media print {
+      @page {
+        margin: 0;
+      }
+
       body {
         background: #fff;
         padding: 0;
@@ -626,6 +635,10 @@
       .ability-section {
         margin-bottom: 10px;
         page-break-after: always;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
       }
 
       .ability-section:last-child {
@@ -1130,128 +1143,149 @@
     /* ---------- Ability glossary ---------- */
     const abilities = [
       {
-        name: "Block", cat: "general", type: "Passive",
-        text: "If a block would knock both players down, this player can choose to stay standing instead.",
+        name: "Block", cat: "general", type: "Active",
+        text: "If this player is involved in a block and the result is Both Down, they can choose to stay standing themselves instead of being knocked down. It only protects this player \u2014 the opponent still goes down as normal.",
         imgSrc: "public/traits/T-Block.jpg"
       },
       {
         name: "Wrestle", cat: "general", type: "Active",
-        text: "Turns a \"both players knocked down\" block result into both players safely going prone, avoiding injury dice for either side.",
+        text: "If this player throws a block, or is the target of one, and the result is Both Down, they can choose to have both players placed prone instead of properly knocked down. This overrides any other skills either player has and, importantly, being \u2018placed prone\u2019 this way skips the Armour roll that a normal knock-down would trigger \u2014 so it\u2019s a safe way to avoid injury on a bad result.",
         imgSrc: "public/traits/T-Wrestle.jpg"
       },
       {
         name: "Catch", cat: "agility", type: "Active",
-        text: "Lets the player re-roll a failed roll when trying to catch the ball.",
+        text: "Lets this player re-roll a failed Agility roll when attempting to catch the ball \u2014 from a pass, kick-off, or a bounce. Doesn\u2019t help with picking the ball up off the ground; that\u2019s Sure Hands.",
         imgSrc: "public/traits/T-Catch.jpg"
       },
       {
         name: "Pass", cat: "passing", type: "Active",
-        text: "Lets the player re-roll a failed throw when passing the ball.",
+        text: "Lets this player re-roll a failed Passing roll when throwing the ball as part of a Pass Action.",
         imgSrc: "public/traits/T-Pass.jpg"
       },
       {
         name: "Sure Hands", cat: "general", type: "Active",
-        text: "Lets the player re-roll a fumbled pickup, and stops opponents from knocking the ball loose with a strip-ball block."
+        text: "Lets this player re-roll a failed roll when picking the ball up off the ground (doesn\u2019t apply to the more careful Secure the Ball action). Also, opponents can never use the Strip Ball skill to knock the ball loose from this player.",
+        imgSrc: "public/traits/T-SureHands.jpg"
       },
       {
         name: "Dauntless", cat: "general", type: "Active",
-        text: "Before blocking a stronger opponent, this player rolls a die plus their own Strength — beat the target's Strength and they briefly fight as equals.",
+        text: "When this player blocks an opponent with a higher Strength, roll a D6 and add this player\u2019s own Strength. If the total beats the opponent\u2019s unmodified Strength, this player\u2019s Strength counts as equal to theirs for that block (normal modifiers still apply after that). If this player can throw multiple blocks in one action, roll separately for each one.",
         imgSrc: "public/traits/T-Dauntless.jpg"
       },
       {
         name: "Nerves of Steel", cat: "passing", type: "Active",
-        text: "Ignores the usual penalty for being closely guarded when passing or trying to catch."
+        text: "Lets this player ignore the penalty for being closely marked by an opponent when trying to catch the ball or throw a pass.",
+        imgSrc: "public/traits/T-NervesOfSteel.jpg"
       },
       {
         name: "Steady Footing", cat: "general", type: "Active",
-        text: "Gives a small chance to shrug off being knocked down entirely and keep going.",
+        text: "Any time this player would be knocked down or fall over, roll a D6 \u2014 on a natural 6 they stay standing instead. If this happens mid-activation, they can keep acting and it doesn\u2019t cause a turnover.",
         imgSrc: "public/traits/T-SteadyFooting.jpg"
       },
       {
         name: "Brawler", cat: "strength", type: "Active",
-        text: "Lets the player re-roll one \"both players down\" result during a block.",
+        text: "When this player declares a block, they may re-roll one Both Down result from the block dice.",
         imgSrc: "public/traits/T-Brawler.jpg"
       },
       {
-        name: "Decay", cat: "trait", type: "Passive",
-        text: "Makes this player's injuries worse than normal — opponents get a bonus when rolling how badly they're hurt."
+        name: "Decay", cat: "trait", type: "Passive (always applies)",
+        text: "Whenever an opponent makes a Casualty roll against this player (deciding how serious an injury is), they get a +1 bonus to that roll \u2014 meaning this player is more likely to suffer a serious, lasting injury than most.",
+        imgSrc: "public/traits/T-Decay.jpg"
       },
       {
         name: "Thick Skull", cat: "strength", type: "Passive",
-        text: "Lowers the odds of this player being knocked out cold on a bad injury roll."
+        text: "Softens head injuries: on the Injury roll, this player is only properly Knocked Out on a natural 9 (a roll of 8 becomes Stunned instead of Knocked Out). If this player also has Stunty, that threshold drops further \u2014 an 8 knocks them out, and a 7 becomes Stunned.",
+        imgSrc: "public/traits/T-ThickSkull.jpg"
       },
       {
         name: "Regeneration", cat: "trait", type: "Passive",
-        text: "Gives a chance to shake off a serious injury and simply go to the bench instead of being hurt for good."
+        text: "Whenever this player would suffer a Casualty, roll a D6 first. On a 1\u20133, the Casualty stands and the Casualty Roll is made as normal. On a 4+, the injury is shrugged off entirely \u2014 the player is simply placed in their team\u2019s Reserves Box instead of being hurt (the opponent still earns any Star Player Points for causing it).",
+        imgSrc: "public/traits/T-Regeration.jpg"
       },
       {
-        name: "Bloodlust (X+)", cat: "trait", type: "Passive",
-        text: "Before acting, this vampire must roll to resist feeding — fail, and they must bite a Thrall teammate before they can do anything else that turn."
+        name: "Bloodlust (X+)", cat: "trait", type: "Passive (always applies)",
+        text: "After declaring an action, this vampire rolls a D6, adding +1 if the action was a Block or Blitz. Rolling below the listed number (or a natural 1) means their action may be downgraded to a Move, and by the end of their activation they must bite an adjacent Thrall Lineman teammate \u2014 making an Injury roll against that Thrall (any Casualty result is treated as merely Badly Hurt). If there\u2019s no Thrall to bite, it\u2019s a turnover, this player becomes Distracted, and drops the ball if they were carrying it.",
+        imgSrc: "public/traits/T-BloodLust.jpg",
+        smallText: true
       },
       {
         name: "Hypnotic Gaze", cat: "trait", type: "Active",
-        text: "Can attempt to mesmerize a standing opponent next to them, making that opponent unable to act until their next turn."
+        text: "This player may first make a Move Action, then target one standing opponent adjacent to them and roll a D6. On a 3+, that opponent becomes Distracted (they can\u2019t use active skills, intercept, or catch until it clears). This player\u2019s activation ends immediately either way.",
+        imgSrc: "public/traits/T-HypnoticGaze.jpg"
       },
       {
         name: "Juggernaut", cat: "strength", type: "Active",
-        text: "While charging in, turns unlucky \"both down\" block results into a simple push, and shuts down a few of the defender's tricks."
+        text: "During a Blitz Action, this player may treat any Both Down result from their blocks as a Push Back instead. Also, while blitzing, opponents being blocked can\u2019t use the Fend, Stand Firm, or Wrestle skills against this player.",
+        imgSrc: "public/traits/T-Juggernaut.jpg"
       },
       {
         name: "Claws", cat: "mutation", type: "Passive",
-        text: "Makes it much easier to seriously injure an opponent this player has just knocked down."
+        text: "Whenever an opponent knocked down by this player in a block has an Armour roll made against them, a natural roll of 8 or higher always breaks their armour, regardless of how high their actual Armour Value is. This applies even if this player was also knocked down in the same block.",
+        imgSrc: "public/traits/T-Claws.jpg"
       },
       {
         name: "Frenzy", cat: "general", type: "Active (must use)",
-        text: "If this player's block pushes the target back, they're forced to follow up and throw a second block at the same opponent."
+        text: "Whenever this player blocks and the target is pushed back, they must follow up into the vacated square if able. If the target is still standing after that, this player must immediately throw a second block at the same opponent (again following up if pushed back). During a Blitz, that second block also costs a square of movement, and Frenzy can\u2019t be combined with the Grab, Hit and Run, or Multiple Block skills.",
+        imgSrc: "public/traits/T-Fury.jpg"
       },
       {
         name: "Loner (X+)", cat: "trait", type: "Passive",
-        text: "This player must roll well just to be allowed to use one of the team's re-rolls."
+        text: "Whenever this player wants to use one of the team\u2019s re-rolls, roll a D6 first. Only meeting or beating the listed number lets the re-roll actually apply \u2014 rolling below it wastes the team re-roll anyway.",
+        imgSrc: "public/traits/T-Loner.jpg"
       },
       {
         name: "Dodge", cat: "agility", type: "Active",
-        text: "Lets the player re-roll a failed dodge roll, and softens the penalty when an opponent's block result forces a stumble."
+        text: "Once per turn, lets this player re-roll a failed Agility roll when dodging out of a marked square. It also softens a Stumble result against them during an opponent\u2019s block \u2014 turning what would be a knock-down into a Push Back \u2014 unless the blocking opponent has the Tackle skill, which cancels this out.",
+        imgSrc: "public/traits/T-Dodge.jpg"
       },
       {
-        name: "Stunty", cat: "trait", type: "Passive",
-        text: "Ignores the usual penalty for dodging away while surrounded by opponents — but this player is easier to seriously hurt if knocked down."
+        name: "Stunty", cat: "trait", type: "Passive (always applies)",
+        text: "This player ignores the penalty for being marked by multiple opponents when trying to dodge away. However, they take a -1 penalty when attempting to intercept a pass, and any Injury roll made against them uses the harsher Stunty Injury Table instead of the normal one \u2014 meaning they\u2019re more fragile overall despite dodging more freely.",
+        imgSrc: "public/traits/T-Stunty.jpg",
+        imgPos: "center 85%"
       },
       {
         name: "On the Ball", cat: "passing", type: "Active",
-        text: "Lets this player dash a few squares toward the target of an opponent's pass before it's even thrown."
+        text: "When an opponent declares a Pass Action, after the target square is chosen but before the throw is rolled, this player may move up to 3 squares (no Rushing allowed) to close the gap. Separately, once per kick-off, a single open receiving player with this skill may reposition up to 3 squares after the ball deviates but before the Kick-off Event is rolled.",
+        imgSrc: "public/traits/T-OnTheBall.jpg"
       },
       {
         name: "Shadowing", cat: "devious", type: "Active",
-        text: "Gives a chance to stick to an opponent trying to dodge away, following them into the square they leave."
+        text: "Whenever an opponent tries to dodge out of a square this player is marking, roll a D6. On a 4+, this player immediately moves into the square the opponent just vacated, sticking to them. This can only be used a number of times per turn equal to this player\u2019s Move stat.",
+        imgSrc: "public/traits/T-Shadow.jpg"
       },
       {
-        name: "Unsteady", cat: "trait", type: "Passive",
-        text: "This player can never take the careful \"secure the ball\" action — picking up the ball is always a bit riskier for them."
+        name: "Unsteady", cat: "trait", type: "Passive (always applies)",
+        text: "This player can never declare the careful Secure the Ball action \u2014 meaning there\u2019s no safer, slower option when picking up a loose ball near opponents; they always take the standard risk.",
+        imgSrc: "public/traits/T-Unsteady.jpg"
       },
       {
-        name: "Bone Head", cat: "trait", type: "Passive",
-        text: "Before acting, this player rolls a die — on a bad roll, they get distracted and can't perform their intended action this turn."
+        name: "Bone Head", cat: "trait", type: "Passive (always applies)",
+        text: "After declaring an action, this player rolls a D6. On a 2+, they carry out the action as normal. On a natural 1, they become Distracted and fail to perform the action that turn.",
+        imgSrc: "public/traits/T-BoneHead.jpg"
       },
       {
         name: "Mighty Blow", cat: "strength", type: "Active",
-        text: "Adds a bonus when trying to seriously injure an opponent this player has just knocked down."
+        text: "Whenever this player knocks an opponent down during a block, they may add +1 to either the Armour roll or the Injury roll made against that opponent \u2014 even if this player was also knocked down in the same block.",
+        imgSrc: "public/traits/T-MightyBlow.jpg"
       },
       {
         name: "Prehensile Tail", cat: "mutation", type: "Active",
-        text: "Makes it noticeably harder for opponents to dodge away from squares next to this player."
+        text: "Any opponent trying to dodge, jump, or leap out of a square this player is marking takes an extra -1 penalty on their Agility roll, on top of any other marking penalties.",
+        imgSrc: "public/traits/T-PrehensileTail.jpg"
       }
     ];
 
     function buildAbilityCard(a) {
       const catVar = `var(--ab-${a.cat})`;
       const imgHtml = a.imgSrc
-        ? `<div class="art-frame"><img src="${a.imgSrc}" alt="${a.name}"></div>`
+        ? `<div class="art-frame"><img src="${a.imgSrc}" alt="${a.name}"${a.imgPos ? ` style="object-position:${a.imgPos}"` : ''}></div>`
         : '';
+      const extraClass = a.smallText ? ' small-text' : '';
       return `
-  <div class="ability-card" style="--cat-color:${catVar}">
+  <div class="ability-card${extraClass}" style="--cat-color:${catVar}">
     <div class="row">
       <h4>${a.name}</h4>
-      <div class="tag">${a.type}</div>
     </div>
     ${imgHtml}
     <p>${a.text}</p>
